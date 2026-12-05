@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth"
 import { cookies, headers } from "next/headers";
 import { parseSetCookieHeader } from "better-auth/cookies";
 import { error } from "console";
+import { APIError } from "better-auth/api";
 
 export default async function SignInEmailAction(formData: FormData) {
     const email = String(formData.get("email"))
@@ -47,11 +48,9 @@ export default async function SignInEmailAction(formData: FormData) {
         })
         return { error: null }
     } catch (error) {
-        if (error instanceof Error)
-            return { error: "Opps!, Something went wrong while logging-in" }
+        if (error instanceof APIError)
+            return { error: error.body?.message }
         return { error: "Internal Server Error" }
-    }finally{
-        return {error: null}
     }
 
 }

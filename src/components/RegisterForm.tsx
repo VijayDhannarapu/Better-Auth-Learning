@@ -13,13 +13,11 @@ export default function RegisterForm() {
     event.preventDefault()
     const formData = new FormData(event.target as HTMLFormElement)
     setIsPending(true);
-    const {error} = await SignUpEmailAction(formData);
-setIsPending(false)
-    if(error) {
-      
+    const { error } = await SignUpEmailAction(formData);
+    setIsPending(false)
+    if (error) {
       toast.error(error);
-    }else{
-      toast.success("Registration Completed,Now Login")
+    } else {
       route.push("/auth/login");
     }
     // const name = String(formData.get("username"));

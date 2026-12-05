@@ -16,52 +16,55 @@ model Post {
   id        String   @id @default(uuid())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  title     String
-  content   String
 
-  userId    String
-  user      User @relation(fields: [userId], references: [id])
-  @@map("posts")
+  title   String
+  content String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("post")
 }
 
 model User {
-  id            String    @id  // @default(uuid()) [1. 3]
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
 
   name          String
-  email         String @unique
-  emailVerified Boolean   @default(false)
+  email         String  @unique
+  emailVerified Boolean
   image         String?
 
-  sessions      Session[]
-  accounts      Account[]
-  posts         Post[]
+  sessions Session[]
+  accounts Account[]
+  posts    Post[]
 
+  @@index([id])
   @@map("user")
 }
 
 model Session {
-  id        String   @id
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
 
   expiresAt DateTime
-  token     String @unique
+  token     String   @unique
   ipAddress String?
   userAgent String?
 
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("session")
 }
 
 model Account {
-  id                    String    @id
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
+  id        String   @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime
 
   accountId             String
   providerId            String
@@ -73,17 +76,17 @@ model Account {
   scope                 String?
   password              String?
 
-  userId                String
-  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("account")
 }
 
 model Verification {
-  id         String   @id
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id        String    @id @default(uuid())
+  createdAt DateTime?
+  updatedAt DateTime?
 
   identifier String
   value      String

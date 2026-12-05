@@ -1,28 +1,60 @@
-import {betterAuth} from "better-auth"
-import {prismaAdapter} from "better-auth/adapters/prisma"
-import {prisma} from "./prisma"
+import { betterAuth } from "better-auth"
+import { prismaAdapter } from "better-auth/adapters/prisma"
+import { prisma } from "./prisma"
 import { hashPassword, verifyPassword } from "./argon2"
 import { nextCookies } from "better-auth/next-js"
+import { APIError, createAuthMiddleware } from "better-auth/api"
+import { normalizeName, VALID_DOMAINS } from "./utils"
+import { redirect } from "next/navigation"
 export const auth = betterAuth({
-     database: prismaAdapter(prisma,{
-        provider: "postgresql"
-     }),
-     emailAndPassword: { // complete emailAndPassword 1.1
+   database: prismaAdapter(prisma, {
+      provider: "postgresql"
+   }),
+   emailAndPassword: { // complete emailAndPassword 1.1
       enabled: true,
       minPasswordLength: 6,
-      autoSignIn: false, // 1.2
+      // autoSignIn: false, // 1.2,
       password: {
          hash: hashPassword,
          verify: verifyPassword
       },
-     },
-     session: { // it is used to change the maxAge (expires time for user)
-      expiresIn: 30 * 24 * 60 * 60 
-     },
-     plugins: [nextCookies()]
-   //   advanced: { // 1.3 
-   //    database: {
-   //       generateId: false
-   //    }
-   //   }
+   },
+   hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+         // checking domains
+         if (ctx.path === "/sign-up/email") {
+            const email = String(ctx.body.email)
+            const domain = email.split("@")[1]
+            if (!VALID_DOMAINS().includes(domain)) {
+               throw new APIError("BAD_REQUEST", {
+                  message: "Please Enter Valid Email"
+               })
+            }
+
+            // normalize name 
+            const name = normalizeName(ctx.body.name);
+            return {
+               context: {
+                  ...ctx,
+                  body: {
+                     ...ctx.body,
+                     name
+                  }
+               }
+            }
+            
+         }
+      })
+   },
+   session: { // it is used to change the maxAge (expires time for user)
+      expiresIn: 30 * 24 * 60 * 60
+   },
+   advanced: { // 1.3 
+      database: {
+         generateId: false
+      }
+   },
+   plugins: [nextCookies()],
 })
+
+export type ErrorCode = keyof typeof auth.$ERROR_CODES
