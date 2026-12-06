@@ -21,7 +21,7 @@ import { headers } from "next/headers";
 
 export async function proxy(request: NextRequest) {
     const { nextUrl } = request;
-    const protectedRoute = ["/profile"]
+    const protectedRoute = ["/profile", "/admin/dashboard"]
     const session = await auth.api.getSession({
         headers: await headers()
     })
@@ -40,5 +40,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
     // matcher: ["/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)"], // === [4.1]
-    matcher: ["/profile/:path*", "/auth/:path*"],
+    matcher: ["/profile/:path*", "/auth/:path*", "/admin/:path*"],
 };

@@ -18,6 +18,7 @@ export default function RegisterForm() {
     if (error) {
       toast.error(error);
     } else {
+      toast.success("Register Successfully")
       route.push("/auth/login");
     }
     // const name = String(formData.get("username"));

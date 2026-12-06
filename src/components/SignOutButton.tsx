@@ -2,7 +2,7 @@
 import { signOut } from "@/lib/auth-client"
 import { Button } from "./ui/button"
 import { toast } from "sonner"
-import { useRouter } from "next/navigation"
+import { redirect, useRouter } from "next/navigation"
 import { useState } from "react"
 export default function SignOutButton() {
     const [isPending, setIsPending] = useState(false)
@@ -15,7 +15,7 @@ export default function SignOutButton() {
                 onError: (ctx) => { toast.error(ctx.error.message) },
                 onSuccess: () => {
                     toast.success("Sigout Successfully")
-                    router.push("auth/login")
+                    redirect("/auth/login")
                 }
             }
         })

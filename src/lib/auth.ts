@@ -1,4 +1,4 @@
-import { betterAuth } from "better-auth"
+import { betterAuth, date } from "better-auth"
 import { prismaAdapter } from "better-auth/adapters/prisma"
 import { prisma } from "./prisma"
 import { hashPassword, verifyPassword } from "./argon2"
@@ -6,6 +6,7 @@ import { nextCookies } from "better-auth/next-js"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { normalizeName, VALID_DOMAINS } from "./utils"
 import { redirect } from "next/navigation"
+import { UserRole } from "@/generated/prisma/enums"
 export const auth = betterAuth({
    database: prismaAdapter(prisma, {
       provider: "postgresql"
@@ -42,7 +43,7 @@ export const auth = betterAuth({
                   }
                }
             }
-            
+
          }
       })
    },
@@ -52,6 +53,37 @@ export const auth = betterAuth({
    advanced: { // 1.3 
       database: {
          generateId: false
+      }
+   },
+   databaseHooks: {
+      user: {
+         create: {
+
+            before: async (user) => {
+               console.log("WE ARE HERE")
+               console.log(user.name)
+               const ADMIN_EMAILS = process.env.ADMIN_EMAILS?.split(";") ?? []
+               if (ADMIN_EMAILS.includes(user.email)) {
+                  return {
+                     data: {
+                        ...user,
+                        role: UserRole.ADMIN
+                     }
+                  }
+               }
+               return {
+                  data: user
+               }
+            }
+         }
+      }
+   },
+   user: {
+      additionalFields: {
+         role: {
+            type: ["USER", "ADMIN"] as Array<UserRole>,
+            input: false   // ==> incase in action/sigup will show any erro like property role is missing
+         }
       }
    },
    plugins: [nextCookies()],
