@@ -7,8 +7,11 @@ export default async function DashboardContent() {
     const session = await auth.api.getSession({
         headers: await headers()
     })
+    if(session === null)
+        return <h1>Un-Authorized</h1>
     const isAdmin = session?.user.role === "ADMIN";
 
+    return <UserData userId = {session.user.id}/>
     return isAdmin 
     ? 
     <div>

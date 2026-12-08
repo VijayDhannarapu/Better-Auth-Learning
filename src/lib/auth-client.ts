@@ -1,10 +1,12 @@
 import { createAuthClient } from "better-auth/react"
-import {inferAdditionalFields} from "better-auth/client/plugins"
+import {adminClient, inferAdditionalFields} from "better-auth/client/plugins"
 import type { auth } from "@/lib/auth";
+import { ac,roles } from "./premission";
 const authClient = createAuthClient({
     baseURL: process.env.NEXT_PUBLIC_API_URL,
     plugins: [
-        inferAdditionalFields<typeof auth>()
+        inferAdditionalFields<typeof auth>(),
+        adminClient({ac, roles}),
     ],
 });
 

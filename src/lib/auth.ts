@@ -5,8 +5,9 @@ import { hashPassword, verifyPassword } from "./argon2"
 import { nextCookies } from "better-auth/next-js"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { normalizeName, VALID_DOMAINS } from "./utils"
-import { redirect } from "next/navigation"
 import { UserRole } from "@/generated/prisma/enums"
+import {admin} from "better-auth/plugins"
+import {ac, roles} from "@/lib/premission"
 export const auth = betterAuth({
    database: prismaAdapter(prisma, {
       provider: "postgresql"
@@ -58,10 +59,7 @@ export const auth = betterAuth({
    databaseHooks: {
       user: {
          create: {
-
             before: async (user) => {
-               console.log("WE ARE HERE")
-               console.log(user.name)
                const ADMIN_EMAILS = process.env.ADMIN_EMAILS?.split(";") ?? []
                if (ADMIN_EMAILS.includes(user.email)) {
                   return {
@@ -86,7 +84,15 @@ export const auth = betterAuth({
          }
       }
    },
-   plugins: [nextCookies()],
+   plugins: [
+      nextCookies(),
+      admin({ // dont forgot to add plugins in auth-client.ts 
+         defaultRole: UserRole.USER,
+         adminRoles: [UserRole.ADMIN],
+         ac,
+         roles
+      })
+   ],
 })
 
 export type ErrorCode = keyof typeof auth.$ERROR_CODES
