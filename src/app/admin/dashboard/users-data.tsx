@@ -1,3 +1,4 @@
+import ChangeRole from "@/components/change-role";
 import DeleteButton, { AdminDeleteButton } from "@/components/delete-btn";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -10,7 +11,7 @@ export default async function UserData({ userId }: { userId: string }) {
     try {
         const data = await prisma.user.findMany({
             orderBy: {
-                role: "desc"
+                role: "asc"
             }
         });
         // const { users } = await auth.api.listUsers({  // with this users can't see users thorw an error YOU_ARE_NOT_ALLOWED_TO_LIST_USERS
@@ -32,6 +33,7 @@ export default async function UserData({ userId }: { userId: string }) {
                             <th className="p-3">NAME</th>
                             <th className="p-3">EMAIL</th>
                             <th className="p-3">ROLE</th>
+                            <th className="p-3">CHANGE ROLE</th>
                             <th className="p-3">ACTION</th>
                         </tr>
                     </thead>
@@ -43,6 +45,7 @@ export default async function UserData({ userId }: { userId: string }) {
                                 <td className="p-3 text-sm font-medium">{user.name}</td>
                                 <td className="p-3 text-sm">{user.email}</td>
                                 <td className="p-3 text-sm">{user.role}</td>
+                                <td className="p-3 text-sm">{<ChangeRole userId = {user.id}/>}</td>
                                 <td className="p-3">
                                     {
                                         user.role === "ADMIN" ? <AdminDeleteButton /> : <DeleteButton userId={user.id} />

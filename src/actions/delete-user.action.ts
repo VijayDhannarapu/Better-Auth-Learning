@@ -11,7 +11,7 @@ import { headers } from "next/headers"
 export default async function DeleteUser({ userId }: { userId: string }) {
     const headersList = await headers()
     const session = await auth.api.getSession({
-        headers: await headersList
+        headers: headersList
     })
     if (!session)
         return { error: "Un-Authorized" }
