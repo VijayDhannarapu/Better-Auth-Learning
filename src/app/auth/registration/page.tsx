@@ -1,4 +1,5 @@
 import RegisterForm from "@/components/RegisterForm";
+import SignInUpOAuthBtn from "@/components/sign-in-up-OAuth-buttons";
 
 export default function Registration() {
     return <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
@@ -12,6 +13,11 @@ export default function Registration() {
             </p>
 
             <RegisterForm />
+            <hr />
+            <div className="mt-5 flex flex-col gap-2">
+                <SignInUpOAuthBtn signUp provider="google" />
+                <SignInUpOAuthBtn signUp provider="github" />
+            </div>
         </div>
     </div>
 }

@@ -26,10 +26,19 @@ export default async function DeleteUser({ userId }: { userId: string }) {
         // })
 
         //with this by using access-control it automatically work if a person is not an admin not able to delete other if admin person will delete
-        await auth.api.removeUser({
-            headers: headersList,
-            body: {userId}
-        })
+        if (session.user.id === userId) {
+            await prisma.user.delete({
+                where: {
+                    id: userId
+                }
+            })
+        }
+        else {
+            await auth.api.removeUser({
+                headers: headersList,
+                body: { userId }
+            })
+        }
 
         revalidatePath("/admin/dashboard")
         return { error: null }

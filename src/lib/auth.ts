@@ -6,8 +6,8 @@ import { nextCookies } from "better-auth/next-js"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { normalizeName, VALID_DOMAINS } from "./utils"
 import { UserRole } from "@/generated/prisma/enums"
-import {admin} from "better-auth/plugins"
-import {ac, roles} from "@/lib/premission"
+import { admin } from "better-auth/plugins"
+import { ac, roles } from "@/lib/premission"
 export const auth = betterAuth({
    database: prismaAdapter(prisma, {
       provider: "postgresql"
@@ -20,6 +20,21 @@ export const auth = betterAuth({
          hash: hashPassword,
          verify: verifyPassword
       },
+   },
+   socialProviders: {
+      google: {
+         clientId: String(process.env.GOOGLE_CLIENT_ID),
+         clientSecret: String(process.env.GOOGLE_CLIENT_SECRET)
+      },
+      github: {
+         clientId: String(process.env.GITHUB_CLINET_ID),
+         clientSecret: String(process.env.GITHUB_CLIENT_SECRET)
+      }
+   },
+   account: {
+      accountLinking: {
+         enabled: false,
+      }
    },
    hooks: {
       before: createAuthMiddleware(async (ctx) => {

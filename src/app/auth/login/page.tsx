@@ -1,4 +1,5 @@
 import LoginForm from "@/components/LoginForm";
+import SignInUpOAuthBtn from "@/components/sign-in-up-OAuth-buttons";
 
 export default function Login() {
     return <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
@@ -11,6 +12,11 @@ export default function Login() {
                 Log-in Into Your Account
             </p>
             <LoginForm />
+            <hr />
+            <div className="flex flex-col gap-2">
+                <SignInUpOAuthBtn provider="google" />
+                <SignInUpOAuthBtn provider="github" />
+            </div>
         </div>
     </div>
 }
