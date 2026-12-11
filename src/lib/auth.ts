@@ -8,6 +8,7 @@ import { normalizeName, VALID_DOMAINS } from "./utils"
 import { UserRole } from "@/generated/prisma/enums"
 import { admin } from "better-auth/plugins"
 import { ac, roles } from "@/lib/premission"
+import { SendMailAction } from "@/actions/send-email.action"
 export const auth = betterAuth({
    database: prismaAdapter(prisma, {
       provider: "postgresql"
@@ -20,6 +21,22 @@ export const auth = betterAuth({
          hash: hashPassword,
          verify: verifyPassword
       },
+      requireEmailVerification: true // if user is not verified unable to login
+   },
+   emailVerification: {
+      sendOnSignUp: true,
+      expiresIn: 60 * 60,
+      autoSignInAfterVerification: true,
+      sendVerificationEmail: async ({user, url}) => {
+         await SendMailAction({
+            to: user.email,
+            subject: "Verify your mail",
+            meta: {
+               description: "Please verify your email to complete registration",
+               link: url
+            }
+         })
+      }
    },
    socialProviders: {
       google: {
@@ -33,8 +50,8 @@ export const auth = betterAuth({
    },
    account: {
       accountLinking: {
-         enabled: false,
-      }
+         enabled: false
+      },
    },
    hooks: {
       before: createAuthMiddleware(async (ctx) => {
