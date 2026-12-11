@@ -70,7 +70,7 @@ Learning authentication and authorization in Next.js with Better Auth, Prisma, P
 - [x] Part 1: Email and Password Authentication (Client Side)
 - [x] Part 2: Email and Password Authentication (Server Side)
 - [x] Part 3: Client-Side Session, Middleware, Hooks (in progress)
-- [ ] Part 4: Roles, Admin Panel, Database Hooks
-- [ ] Part 5: Google and GitHub Authentication
+- [x] Part 4: Roles, Admin Panel, Database Hooks
+- [x] Part 5: Google and GitHub Authentication
 - [ ] Part 6: Email Verification, Forgot Password, Reset Password
 - [ ] Part 7: Update User, Custom Session, Magic Link, Cookie Caching
