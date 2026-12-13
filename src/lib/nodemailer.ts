@@ -4,8 +4,8 @@ const transport = nodemailer.createTransport({
     port: 465,
     secure: true,
     auth: {
-        user: process.env.NODE_MAILER_USER,
-        pass: process.env.NODE_MAILER_APP_PASSWORD
+        user: process.env.NODE_MAILER_USER, // 4.2
+        pass: process.env.NODE_MAILER_APP_PASSWORD // 4.2
     }
 })
 

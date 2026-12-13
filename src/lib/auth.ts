@@ -21,19 +21,32 @@ export const auth = betterAuth({
          hash: hashPassword,
          verify: verifyPassword
       },
-      requireEmailVerification: true // if user is not verified unable to login
+      requireEmailVerification: true, // if user is not verified unable to login
+      sendResetPassword: async ({ user, url }) => {
+         await SendMailAction({
+            to: user.email,
+            subject: "Reset Password",
+            meta: {
+               description: `Click the link below to Reset Password`,
+               link: String(url)
+            }
+         })
+      }
+
    },
    emailVerification: {
       sendOnSignUp: true,
       expiresIn: 60 * 60,
-      autoSignInAfterVerification: true,
-      sendVerificationEmail: async ({user, url}) => {
-         await SendMailAction({
+      autoSignInAfterVerification: true, // 3.5
+      sendVerificationEmail: async ({ user, url }) => {
+         const link = new URL(url)
+         link.searchParams.set("callbackURL", "/auth/verify")
+         await SendMailAction({ //send-email.action.ts imported 
             to: user.email,
             subject: "Verify your mail",
             meta: {
                description: "Please verify your email to complete registration",
-               link: url
+               link: String(link)
             }
          })
       }

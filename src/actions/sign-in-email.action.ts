@@ -5,6 +5,7 @@ import { cookies, headers } from "next/headers";
 import { parseSetCookieHeader } from "better-auth/cookies";
 import { error } from "console";
 import { APIError } from "better-auth/api";
+import { redirect } from "next/navigation";
 
 export default async function SignInEmailAction(formData: FormData) {
     const email = String(formData.get("email"))
@@ -48,8 +49,11 @@ export default async function SignInEmailAction(formData: FormData) {
         })
         return { error: null }
     } catch (error) {
-        if (error instanceof APIError)
+        if (error instanceof APIError) {
+           if(error.body?.code === "EMAIL_NOT_VERIFIED")
+                redirect("/auth/verify?error=email_not_verified")
             return { error: error.body?.message }
+        }
         return { error: "Internal Server Error" }
     }
 

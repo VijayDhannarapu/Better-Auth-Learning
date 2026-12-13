@@ -82,6 +82,9 @@ export default function LoginForm() {
         >
             {isPending ? "Logging in ..." : "Login"}
         </Button>
+        <p className="text-muted-foreground">
+            <Link href={"/auth/forgot-password"} className="hover:text-black">Forgot Password ?</Link>
+        </p>
         <p className="text-muted-foreground">Don't have an Account? {" "}
             <Link className="hover:text-foreground underline" href={"/auth/registration"}>Register</Link>
         </p>
