@@ -6,11 +6,12 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 
 export default function ResetPasswordForm() {
+    console.log("ResetPasswordForm")
     const token = useSearchParams().get("token");
     const [isPending, setIsPending] = useState(false);
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
-        const formData = new FormData(event.target as HTMLFormElement)
+        const formData = new FormData   (event.target as HTMLFormElement)
         const newPassword = String(formData.get("newPassword"))
         const confirmPassword = String(formData.get("confirmPassword"));
         if(!token)
@@ -25,6 +26,7 @@ export default function ResetPasswordForm() {
         toast.success("Password Chaged Successfully");
         redirect("/auth/login")
     }
+    console.log("inside form reset-password")
     return (
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">

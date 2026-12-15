@@ -9,6 +9,8 @@ import { UserRole } from "@/generated/prisma/enums"
 import { admin } from "better-auth/plugins"
 import { ac, roles } from "@/lib/premission"
 import { SendMailAction } from "@/actions/send-email.action"
+import { error } from "console"
+import { redirect } from "next/navigation"
 export const auth = betterAuth({
    database: prismaAdapter(prisma, {
       provider: "postgresql"
@@ -32,7 +34,6 @@ export const auth = betterAuth({
             }
          })
       }
-
    },
    emailVerification: {
       sendOnSignUp: true,
@@ -137,7 +138,7 @@ export const auth = betterAuth({
          ac,
          roles
       })
-   ],
+   ]
 })
 
 export type ErrorCode = keyof typeof auth.$ERROR_CODES
