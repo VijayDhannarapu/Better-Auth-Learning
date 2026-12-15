@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import  Link  from "next/link";
 import { headers } from "next/headers";
 import UpdateUserForm from "@/components/update-user-form";
+import UpdateUserPssword from "@/components/change-password-form";
 
 export default async function ProfileContent() {
     const session = await auth.api.getSession({
@@ -27,7 +28,13 @@ export default async function ProfileContent() {
         </pre>
 
         <div className="w-[90%] mt-5 space-y-4 p-4 rounded-b-md border border-t-8 border-blue-500">
+            <h1 className="font-bold text-2xl">Update User</h1>
             <UpdateUserForm name = {session.user.name} image = {session.user.image}/>
+        </div>
+
+        <div className="w-[90%] mt-5 space-y-4 p-4 rounded-b-md border border-t-8 border-red-500">
+            <h1 className="font-bold text-2xl">Change User</h1>
+            <UpdateUserPssword />
         </div>
     </div>
 }
