@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import  Link  from "next/link";
 import { headers } from "next/headers";
 import UpdateUserForm from "@/components/update-user-form";
-import UpdateUserPssword from "@/components/change-password-form";
+import UpdateUserPssword from "@/components/update-password-form";
 
 export default async function ProfileContent() {
     const session = await auth.api.getSession({

@@ -1,4 +1,4 @@
-import { betterAuth, date } from "better-auth"
+import { betterAuth, BetterAuthOptions, date } from "better-auth"
 import { prismaAdapter } from "better-auth/adapters/prisma"
 import { prisma } from "./prisma"
 import { hashPassword, verifyPassword } from "./argon2"
@@ -6,12 +6,11 @@ import { nextCookies } from "better-auth/next-js"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { normalizeName, VALID_DOMAINS } from "./utils"
 import { UserRole } from "@/generated/prisma/enums"
-import { admin } from "better-auth/plugins"
+import { admin, customSession } from "better-auth/plugins"
 import { ac, roles } from "@/lib/premission"
 import { SendMailAction } from "@/actions/send-email.action"
-import { error } from "console"
-import { redirect } from "next/navigation"
-export const auth = betterAuth({
+
+const options = {
    database: prismaAdapter(prisma, {
       provider: "postgresql"
    }),
@@ -130,14 +129,31 @@ export const auth = betterAuth({
          }
       }
    },
-   plugins: [
+   
+} satisfies BetterAuthOptions;
+export const auth = betterAuth({
+   ...options,
+plugins: [
       nextCookies(),
       admin({ // dont forgot to add plugins in auth-client.ts 
          defaultRole: UserRole.USER,
          adminRoles: [UserRole.ADMIN],
          ac,
          roles
-      })
+      }),
+      customSession(async ({user,session}) => {
+         return{
+            session: {
+               ...session,
+               token: session.token,
+            },
+            user: {
+               ...user,
+               roles: user.role,
+               learning: "Better-Auth"
+            }
+         }
+      }, options)
    ]
 })
 

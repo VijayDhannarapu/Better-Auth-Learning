@@ -10,7 +10,7 @@ export default function LoginForm() {
     const [isPending, setIsPending] = useState(false)
     const route = useRouter();
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-        event.preventDefault()
+        event.preventDefault();
         const formData = new FormData(event.target as HTMLFormElement)
         setIsPending(true);
         const { error } = await SignInEmailAction(formData)
